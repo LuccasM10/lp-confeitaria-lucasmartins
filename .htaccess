@@ -8,6 +8,11 @@ RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# Página principal substituída pela nova LP de sites (10/12/2026).
+# 302 = temporário e reversível; os parâmetros (UTMs) vão junto. Os exemplos continuam no ar.
+# Para desfazer: apagar a linha abaixo.
+RewriteRule ^(index\.html)?$ https://sites.lucasmartinsmkt.com.br/ [L,R=302]
+
 # Compactar para abrir mais rápido no 4G
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript image/svg+xml
